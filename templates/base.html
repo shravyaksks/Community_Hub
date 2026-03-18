@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Community Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <div class="brand">
+            <i class="fas fa-building"></i> MyCommunity
+        </div>
+        <div class="menu">
+            
+            {% if session['role'] == 'admin' %}
+            <a href="/dashboard" class="{{ 'active' if request.path == '/dashboard' else '' }}">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            {% endif %}
+
+            <a href="/newsfeed" class="{{ 'active' if request.path == '/newsfeed' else '' }}">
+                <i class="fas fa-newspaper"></i> Newsfeed
+            </a>
+            <a href="/booking" class="{{ 'active' if request.path == '/booking' else '' }}">
+                <i class="far fa-calendar-check"></i> Booking
+            </a>
+            <a href="/medical" class="{{ 'active' if request.path == '/medical' else '' }}">
+                <i class="fas fa-heartbeat"></i> Medical Camps
+            </a>
+            <a href="/sports" class="{{ 'active' if request.path == '/sports' else '' }}">
+                <i class="fas fa-trophy"></i> Sports
+            </a>
+        </div>
+
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name={{ session['name'] }}&background=0D8ABC&color=fff" alt="User">
+            <div>
+                <div style="font-weight: bold;">{{ session['name'] }}</div>
+                <div style="font-size: 12px; color: #888;">{{ session['role']|capitalize }}</div>
+                <a href="/logout" style="font-size: 12px; color: red;">Logout <i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <i class="fas fa-bars toggle-btn" onclick="toggleSidebar()"></i>
+            <h3 style="margin:0; color: var(--primary-color);">Community Hub App</h3>
+        </div>
+
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script>
+        // Function to hide/show sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('hidden');
+        }
+        
+        // Functions to handle Modals (Popups)
+        function openModal(id) { document.getElementById(id).style.display = "block"; }
+        function closeModal(id) { document.getElementById(id).style.display = "none"; }
+    </script>
+</body>
+</html>

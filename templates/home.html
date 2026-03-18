@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | MyCommunity Hub</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for consistent branding (Forest Green & Gold) */
+        :root {
+            --primary: #2e7d32;
+            --secondary: #1b5e20;
+            --accent: #ffc107;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --dark: #333;
+        }
+
+        html { scroll-behavior: smooth; } /* Enables smooth sliding when clicking nav links */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--light); color: var(--dark); overflow-x: hidden; }
+
+        /* --- Navigation Bar Styling --- */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; /* Keeps navbar at the top while scrolling */
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.6rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        nav a { margin-left: 25px; text-decoration: none; color: var(--dark); font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+        .btn-login { background: var(--primary); color: white !important; padding: 10px 25px; border-radius: 50px; }
+
+        /* --- Hero Section (The Visual Gateway) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 0 20px;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .btn-main { 
+            padding: 15px 40px; background: var(--accent); color: var(--dark); 
+            text-decoration: none; font-weight: 700; border-radius: 50px; transition: 0.3s; 
+        }
+
+        /* --- Feature Cards Styling --- */
+        .section { padding: 80px 10%; text-align: center; }
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px; 
+            margin-top: 50px; 
+        }
+        .feature-card { 
+            background: var(--white); 
+            padding: 40px 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+            transition: 0.3s; 
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--primary);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .feature-card i { color: var(--primary); font-size: 2.5rem; margin-bottom: 20px; }
+        .feature-card h3 { margin-bottom: 15px; }
+        .feature-card p { color: #666; font-size: 0.95rem; }
+
+
+
+
+
+        /* --- News & Updates Section ---
+        .news-container { max-width: 1000px; margin: auto; text-align: left; }
+        .news-item { 
+            display: flex; 
+            background: white; 
+            margin-bottom: 20px; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+        }
+        .news-date { background: var(--primary); color: white; padding: 20px; text-align: center; min-width: 100px; }
+        .news-content { padding: 20px; }  */
+
+        /* --- Short About Us Styling --- */
+.about-container { max-width: 1100px; margin: auto; padding: 20px; }
+
+/* Flexbox wrapper to align image and text side-by-side */
+.about-content-wrapper { 
+    display: flex; 
+    align-items: center; 
+    gap: 50px; 
+    flex-wrap: wrap; /* Ensures responsiveness on mobile */
+}
+
+/* Image styling with a professional border-radius */
+.about-image { flex: 1; min-width: 300px; }
+.about-image img { 
+    width: 100%; 
+    border-radius: 20px; 
+    box-shadow: 15px 15px 0px var(--primary); /* Stylish offset shadow */
+}
+
+/* Text area styling */
+.about-text { flex: 1.2; min-width: 300px; text-align: left; }
+.about-text p { font-size: 1.1rem; color: #555; line-height: 1.8; }
+
+/* List styling for "About" highlights */
+.about-features { list-style: none; margin-top: 20px; }
+.about-features li { 
+    margin-bottom: 10px; 
+    font-weight: 600; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    color: var(--secondary); 
+}
+.about-features i { color: var(--accent); }
+
+/* Mobile optimization: Stack image on top of text */
+@media (max-width: 768px) {
+    .about-content-wrapper { flex-direction: column; text-align: center; }
+    .about-text { text-align: center; }
+    .about-image img { box-shadow: 10px 10px 0px var(--primary); }
+}
+
+
+        /* --- FAQ Accordion Styling --- */
+        .faq-container { max-width: 800px; margin: 40px auto; text-align: left; }
+        .faq-item { background: white; margin-bottom: 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .faq-question { padding: 20px; display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: #fafafa; padding: 0 20px; color: #666; }
+        .faq-item.active .faq-answer { max-height: 150px; padding: 15px 20px; }
+        .faq-item.active .faq-question { color: var(--primary); background: #f0f7f0; }
+
+        /* --- Request Access Form --- */
+        .request-section { background: #fff; padding: 80px 10%; border-top: 2px solid #eee; }
+        .form-box { max-width: 650px; margin: 30px auto; background: var(--light); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .form-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        .btn-submit { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+
+        /* --- Back to Top Button --- */
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px;
+            background-color: var(--primary); color: white;
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.5rem; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s ease; z-index: 1001; border: none;
+        }
+        #backToTop.show { opacity: 1; visibility: visible; }
+
+        footer { background: var(--dark); color: white; padding: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">CommunityHub</a>
+        <nav>
+            <a href="{{ url_for('about_page') }}">About Us</a>
+            <a href="{{ url_for('services_page') }}">Services</a>
+            <a href="#request-access-form">Request Access</a>
+            <a href="{{ url_for('login') }}" class="btn-login">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 data-aos="fade-down">Smart Living Starts Here</h1>
+        <p data-aos="fade-up">A connected community is a happy community.</p>
+        <a href="#request-access-form" class="btn-main">Get Access Now</a>
+    </section>
+
+    <section class="section">
+        <h2 data-aos="fade-up">Everything You Need In One Place</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="zoom-in">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Easy Bookings</h3>
+                <p>Reserve the Clubhouse, Party Hall, or Sports Courts instantly through our portal.</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-bullhorn"></i>
+                <h3>Instant Alerts</h3>
+                <p>Get notified about water maintenance, meetings, or community events in real-time.</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure Access</h3>
+                <p>A private ecosystem where only verified residents can interact and share information.</p>
+            </div>
+        </div>
+    </section>
+
+
+
+
+<!---
+    <section class="section" id="news" style="background: #fdfdfd;">
+        <h2 data-aos="fade-up">Latest Community Updates</h2>
+        <div class="news-container" style="margin-top: 40px;">
+            <div class="news-item" data-aos="fade-right">
+                <div class="news-date"><h4>05</h4><span>Mar</span></div>
+                <div class="news-content">
+                    <h3>Summer Water Conservation Drive</h3>
+                    <p>Join us this weekend for a seminar on rain water harvesting and smart water usage.</p>
+                </div>
+            </div>
+            <div class="news-item" data-aos="fade-right" data-aos-delay="200">
+                <div class="news-date"><h4>28</h4><span>Feb</span></div>
+                <div class="news-content">
+                    <h3>New Sports Equipment Installed</h3>
+                    <p>The Badminton court has been upgraded with professional-grade flooring and lighting.</p>
+                </div>
+            </div>
+        </div>
+    </section>  --->
+
+<section class="section" id="short-about" style="background: #ffffff;">
+    <div class="about-container" data-aos="fade-up">
+        <div class="about-content-wrapper">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Our Community">
+            </div>
+            
+            <div class="about-text">
+                <h2 style="color: var(--primary); text-align: left; margin-bottom: 20px;">Who We Are</h2>
+                <p>Welcome to <strong>CommunityHub</strong>, a digital initiative dedicated to enhancing residential living in Sagara. We bridge the gap between management and residents through technology.</p>
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> Transparent Management</li>
+                    <li><i class="fas fa-check-circle"></i> Quick Facility Bookings</li>
+                    <li><i class="fas fa-check-circle"></i> Safe & Secure Environment</li>
+                </ul>
+                <a href="{{ url_for('about_page') }}" class="btn-primary" style="margin-top: 20px;">Read Full Story</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <section class="section" id="faq">
+        <h2 data-aos="fade-up">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">How do I get my login details? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Once you fill out the request form below, the management team verifies your flat details and sends your credentials via email within 24 hours.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Is facility booking free? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Standard amenities like the library and gym are free. Premium spaces like the Party Hall require a maintenance fee as per community rules.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Can I register guests for events? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Yes, once logged in, you can mention the number of guests in the event registration module in your dashboard.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">How do I report a maintenance issue? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">You can use the 'Ticket' system in your user dashboard to report plumbing, electrical, or cleaning issues.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="request-section" id="request-access-form">
+        <div data-aos="fade-up">
+            <h2 style="text-align:center; color: var(--primary);">Request Access Credentials</h2>
+            <p style="text-align:center;">New tenant or owner? Provide your details to receive your portal access.</p>
+            <div class="form-box">
+                <form action="{{ url_for('request_access') }}" method="POST">
+                    <input type="text" name="name" class="form-input" placeholder="Full Name" required>
+                    <input type="email" name="email" class="form-input" placeholder="Email Address" required>
+                    <input type="text" name="flat_no" class="form-input" placeholder="Flat Number (e.g., B-402)" required>
+                    <textarea name="message" class="form-input" rows="4" placeholder="Mention if you are an owner or tenant..."></textarea>
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <button id="backToTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+
+    <footer>
+        <p>&copy; 2026 CommunityHub | Building Smart Connections</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Contact Support: ksks2005shravya@gmail.com</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({ duration: 1000, once: true });
+
+        /**
+         * FAQ Auto-Close Logic
+         * Closes all other open items when a new one is clicked
+         */
+        function toggleFaq(element) {
+            const allItems = document.querySelectorAll('.faq-item');
+            const isActive = element.classList.contains('active');
+
+            // Reset all items to closed state
+            allItems.forEach(item => {
+                item.classList.remove('active');
+                const icon = item.querySelector('i');
+                if (icon) icon.classList.replace('fa-minus', 'fa-plus');
+            });
+
+            // If the clicked item wasn't already active, open it
+            if (!isActive) {
+                element.classList.add('active');
+                const icon = element.querySelector('i');
+                if (icon) icon.classList.replace('fa-plus', 'fa-minus');
+            }
+        }
+
+        /**
+         * Scroll Visibility Logic
+         * Monitors the vertical scroll position to show/hide the button
+         */
+        const btt = document.getElementById("backToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btt.classList.add("show");
+            } else {
+                btt.classList.remove("show");
+            }
+        };
+
+        /**
+         * Smooth Scroll Function
+         */
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>

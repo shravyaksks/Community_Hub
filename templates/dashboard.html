@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #2e7d32;
+        --secondary: #1b5e20;
+        --accent: #ffc107;
+        --light-bg: #f8f9fa;
+    }
+
+    .dashboard-container {
+        padding: 40px 20px 10px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* Card & Hover Effects */
+    .mgmt-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        margin-bottom: 30px;
+        border: none;
+    }
+
+    .mgmt-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        border-bottom: 4px solid var(--primary);
+    }
+
+    /* Header Color Logic */
+    .card-header-custom {
+        padding: 20px 25px;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .header-admin { background: var(--primary); }
+    .header-booking { background: var(--secondary); }
+    .header-sports { background: var(--accent); color: #333; }
+    .header-medical { background: #2c3e50; }
+
+    /* Form & Table Elements */
+    .form-group { margin-bottom: 20px; }
+    .form-label { font-weight: 600; color: #444; margin-bottom: 8px; display: block; }
+    
+    .custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    
+    .custom-table th {
+        background: var(--light-bg);
+        padding: 15px;
+        font-size: 0.9rem;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .custom-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+    }
+
+    .status-badge {
+        background: #e8f5e9;
+        color: var(--secondary);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .btn-submit {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+        background: var(--secondary);
+        letter-spacing: 1px;
+    }
+</style>
+
+<div class="dashboard-container">
+    
+    <div style="margin-bottom: 40px; border-left: 5px solid var(--primary); padding-left: 20px;" data-aos="fade-right">
+        <h1 style="color: var(--secondary); margin: 0; font-weight: 800;">Owner Dashboard</h1>
+        <p style="color: #777;">Management Control Panel for CommunityHub</p>
+    </div>
+
+    <div class="mgmt-card" data-aos="fade-up">
+        <div class="card-header-custom header-admin">
+            <i class="fas fa-user-plus fa-lg"></i>
+            <h3 style="margin: 0;">Add New Renter</h3>
+        </div>
+        <div style="padding: 30px;">
+            <p style="color: #666; margin-bottom: 25px;">Adding a renter here will save them to the database and automatically send their login credentials via email.</p>
+            
+            <form method="POST" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div class="form-group">
+                    <label class="form-label">User ID / Username</label>
+                    <input type="text" name="renter_name" class="form-control" placeholder="e.g. Rahul123" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Tenant Email Address</label>
+                    <input type="email" name="renter_email" class="form-control" placeholder="tenant@email.com" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+
+                <div class="form-group" style="position: relative;">
+                    <label class="form-label">Password</label>
+                    <div style="display: flex; align-items: center;">
+                        <input type="password" id="renter_password" name="renter_password" class="form-control" placeholder="Set Password" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                        <button type="button" onclick="togglePassword()" style="margin-left: -40px; background: none; border: none; cursor: pointer; color: var(--primary); z-index: 10; outline: none;">
+                            <i id="toggleIcon" class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: flex-end; padding-bottom: 20px;">
+                    <button type="submit" class="btn-submit" style="width: 100%;">Add Renter & Send Email</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mgmt-card" data-aos="fade-up">
+        <div class="card-header-custom header-booking">
+            <i class="fas fa-calendar-alt fa-lg"></i>
+            <h3 style="margin: 0;">Facility Bookings</h3>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Facility</th>
+                        <th>Date</th>
+                        <th>Slot</th>
+                        <th>Booked By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td><strong>{{ b.facility }}</strong></td>
+                        <td>{{ b.booking_date }}</td>
+                        <td><span class="status-badge">{{ b.slot }}</span></td>
+                        <td>{{ b.user_name }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" style="text-align:center; padding: 40px; color: #999;">No bookings found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 30px;">
+        
+        <div class="mgmt-card" data-aos="fade-right">
+            <div class="card-header-custom header-sports">
+                <i class="fas fa-trophy fa-lg"></i>
+                <h3 style="margin: 0;">Sports Registrations</h3>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Child</th>
+                            <th>Age</th>
+                            <th>Event</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in sport_regs %}
+                        <tr>
+                            <td><strong>{{ s.child_name }}</strong></td>
+                            <td>{{ s.age }} yrs</td>
+                            <td>{{ s.sport_name }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mgmt-card" data-aos="fade-left">
+            <div class="card-header-custom header-medical">
+                <i class="fas fa-file-medical fa-lg"></i>
+                <h3 style="margin: 0;">Medical Camp Sign-ups</h3>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Age</th>
+                            <th>Camp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in med_regs %}
+                        <tr>
+                            <td><strong>{{ m.patient_name }}</strong></td>
+                            <td>{{ m.age }} yrs</td>
+                            <td>{{ m.camp_name }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    var pwInput = document.getElementById("renter_password");
+    var icon = document.getElementById("toggleIcon");
+    if (pwInput.type === "password") {
+        pwInput.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        pwInput.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Medical Camps</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        <h3>General Health Checkup</h3>
+        <p>Location: Clubhouse | Time: 9 AM</p>
+        <form method="POST">
+    <input type="hidden" name="camp_name" value="General Health Checkup">
+
+    <label>Patient's Full Name</label>
+    <input type="text" name="patient_name" class="form-control" required>
+
+    <label>Age</label>
+    <input type="number" name="age" class="form-control" min="1" required>
+
+    <button type="submit" class="btn">Register</button>
+</form>
+
+    </div>
+{% endblock %}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CommunityHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables used for consistent branding across the portal */
+        :root {
+            --primary: #2e7d32;   /* Forest Green */
+            --secondary: #1b5e20; /* Darker Green */
+            --accent: #ffc107;    /* Gold */
+            --bg: #f4f7f6;        /* Light Gray background */
+        }
+
+        /* --- Body & Background Styling --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Login Card Styling --- */
+        .login-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        /* --- Form Elements --- */
+        .form-label {
+            display: block;
+            text-align: left;
+            margin: 15px 0 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Ensures padding doesn't break layout */
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(46, 125, 50, 0.2);
+        }
+
+        /* --- Button Styling --- */
+        .btn-login {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* --- Flash Message Styling --- */
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #ffcdd2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2 style="color: var(--primary); margin-bottom: 5px;">
+            <i class="fas fa-leaf"></i> Community Hub
+        </h2>
+        <p style="color: #777; margin-bottom: 30px;">Resident Login Portal</p>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert-error">
+                    <i class="fas fa-exclamation-circle"></i> {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form action="/login" method="POST">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" placeholder="e.g. resident_01" required>
+            
+            <label class="form-label">Password</label>
+            <div style="position: relative;">
+                <input type="password" name="password" id="loginPass" class="form-control" placeholder="Enter password" required>
+                <i class="fas fa-eye-slash" 
+                   style="position: absolute; right: 15px; top: 15px; cursor: pointer; color: #888;" 
+                   onclick="togglePass()"></i>
+            </div>
+            
+            <button type="submit" class="btn-login">Login to Dashboard</button>
+        </form>
+
+        <div style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+            <a href="/" style="color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: 500;">
+                <i class="fas fa-arrow-left"></i> Back to Homepage
+            </a>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Function: togglePass
+         * Purpose: Changes input type between 'password' and 'text' 
+         * and toggles the Font Awesome eye icon.
+         */
+        function togglePass() {
+            const passField = document.getElementById("loginPass");
+            const icon = event.target;
+            
+            if (passField.type === "password") {
+                passField.type = "text";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            } else {
+                passField.type = "password";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            }
+        }
+    </script>
+</body>
+</html>

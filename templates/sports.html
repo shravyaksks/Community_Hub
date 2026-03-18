@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Sports Events</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        <h3>Register Child for Sunday Cricket</h3>
+        <form method="POST">
+    <input type="hidden" name="sport_name" value="Sunday Cricket">
+
+    <label>Child's Full Name</label>
+    <input type="text" name="child_name" class="form-control" required>
+
+    <label>Age (5-18)</label>
+    <input type="number" name="age" class="form-control" min="5" max="18" required>
+
+    <button type="submit" class="btn">Register</button>
+</form>
+
+    </div>
+{% endblock %}

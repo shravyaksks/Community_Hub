@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | MyCommunity Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root { --primary: #2e7d32; --light: #f0f4f3; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--light); color: #333; text-align: center; }
+
+        .service-header { padding: 100px 20px 50px; background: white; }
+        .service-header h1 { font-size: 2.5rem; color: var(--primary); }
+
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; padding: 50px 10%; 
+        }
+
+        .service-card {
+            background: white; padding: 40px; border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease; border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--primary);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .service-card i { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
+        .service-card h3 { margin-bottom: 15px; }
+        .service-card p { color: #666; font-size: 0.95rem; }
+
+        
+        .back-nav { position: absolute; top: 20px; left: 20px; }
+        .back-nav a { color: green; text-decoration: none; font-weight: 600; background: rgba(0,0,0,0.3); padding: 8px 15px; border-radius: 20px; }
+
+        .cta-section { padding: 60px; background: var(--primary); color: white; margin-top: 50px; }
+        .btn-white { padding: 12px 30px; background: white; color: var(--primary); text-decoration: none; border-radius: 30px; font-weight: 600; display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+        <div class="back-nav"><a href="/home"><i class="fas fa-arrow-left"></i> Home</a></div>
+
+    <section class="service-header" data-aos="fade-down">
+        <h1>Premium Community Services</h1>
+        <p>Everything you need for a comfortable and managed life, right at your fingertips.</p>
+    </section>
+
+    <div class="services-grid">
+        <div class="service-card" data-aos="zoom-in">
+            <i class="fas fa-key"></i>
+            <h3>Seamless Access</h3>
+            <p>Request and receive your digital credentials securely via email. No more physical registration delays.</p>
+        </div>
+
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+            <i class="fas fa-swimmer"></i>
+            <h3>Amenity Booking</h3>
+            <p>Check real-time availability and book the Pool, Gym, or Community Hall for your private events.</p>
+        </div>
+
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
+            <i class="fas fa-stethoscope"></i>
+            <h3>Health Checkups</h3>
+            <p>Stay healthy with our scheduled medical camps. Special focus on senior citizen wellness and pediatric care.</p>
+        </div>
+
+        <div class="service-card" data-aos="zoom-in">
+            <i class="fas fa-volleyball-ball"></i>
+            <h3>Sports Management</h3>
+            <p>Register children for community sports leagues and events to encourage active lifestyles.</p>
+        </div>
+
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+            <i class="fas fa-broadcast-tower"></i>
+            <h3>Digital Newsfeed</h3>
+            <p>Receive real-time announcements from the owner regarding maintenance, bills, and neighborhood updates.</p>
+        </div>
+
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
+            <i class="fas fa-tools"></i>
+            <h3>Maintenance Portal</h3>
+            <p>Submit and track maintenance requests directly through your resident dashboard (Coming Soon).</p>
+        </div>
+    </div>
+
+    <section class="cta-section" data-aos="fade-up">
+        <h2>Ready to experience better living?</h2>
+        <a href="/home#request" class="btn-white">Request Access Now</a>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ duration: 1000 });</script>
+</body>
+</html>

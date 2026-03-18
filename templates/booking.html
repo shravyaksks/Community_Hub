@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Facility Booking</h1>
+    <div class="card">
+        <form id="bookingFilter" method="GET">
+            <div class="grid-2">
+                <div>
+                    <label>Facility</label>
+                    <select name="facility" class="form-control" onchange="this.form.submit()">
+                        <option value="Community Hall" {{ 'selected' if selected_facility == 'Community Hall' }}>Community Hall</option>
+                        <option value="Tennis Court" {{ 'selected' if selected_facility == 'Tennis Court' }}>Tennis Court</option>
+                        <option value="Gym" {{ 'selected' if selected_facility == 'Gym' }}>Gym</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Date</label>
+                    <input type="date" name="date" class="form-control" value="{{ selected_date }}" onchange="this.form.submit()">
+                </div>
+            </div>
+        </form>
+
+        <form method="POST" style="margin-top: 30px;">
+            <input type="hidden" name="facility" value="{{ selected_facility }}">
+            <input type="hidden" name="date" value="{{ selected_date }}">
+            <h3>Available Slots for {{ selected_date }}</h3>
+            <div class="slot-container">
+                {% for s in ['9-11', '12-2', '3-6', '7-9'] %}
+                    {% set booked = s in booked_list %}
+                    <label class="slot-box {{ 'booked' if booked }}">
+                        <input type="radio" name="slot" value="{{ s }}" {{ 'disabled' if booked }} required>
+                        <span>{{ s }}</span>
+                        <small>{{ 'Booked' if booked else 'Available' }}</small>
+                    </label>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn">Confirm Booking</button>
+        </form>
+    </div>
+{% endblock %}
