@@ -1,39 +1,191 @@
 {% extends "base.html" %}
+
 {% block content %}
-    <h1>Facility Booking</h1>
-    <div class="card">
+<style>
+    :root {
+        --primary: #2e7d32;
+        --secondary: #1b5e20;
+        --accent: #ffc107;
+        --bg-light: #f4f7f6;
+    }
+
+    .booking-container {
+        max-width: 900px;
+        margin: auto;
+        padding: 40px 20px; /* Reduced top space */
+    }
+
+    /* Filter Card Styling */
+    .filter-section {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+        border-left: 5px solid var(--primary);
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--secondary);
+    }
+
+    /* Slot Selection Logic UI */
+    .slot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .slot-card {
+        background: white;
+        border: 2px solid #eee;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    /* Hide the actual radio button but keep it functional */
+    .slot-card input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+    }
+
+    .slot-card:hover:not(.booked) {
+        border-color: var(--primary);
+        background: #f1f8e9;
+        transform: translateY(-3px);
+    }
+
+    /* Highlight when selected */
+    .slot-card input[type="radio"]:checked + .slot-content {
+        color: var(--primary);
+    }
+    
+    .slot-card:has(input[type="radio"]:checked) {
+        border-color: var(--primary);
+        background: #e8f5e9;
+        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+    }
+
+    /* Booked State */
+    .slot-card.booked {
+        background: #f8f9fa;
+        border-color: #ddd;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .slot-time {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .slot-status {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .status-available { color: var(--primary); }
+    .status-booked { color: #d32f2f; }
+
+    .btn-confirm {
+        width: 100%;
+        padding: 15px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-top: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-confirm:hover {
+        background: var(--secondary);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="booking-container">
+    
+    <div style="margin-bottom: 30px; border-left: 5px solid var(--accent); padding-left: 20px;">
+        <h1 style="color: var(--secondary); margin: 0; font-weight: 800;">Facility Booking</h1>
+        <p style="color: #666;">Reserve community spaces for your events and activities.</p>
+    </div>
+
+    <div class="filter-section">
         <form id="bookingFilter" method="GET">
             <div class="grid-2">
                 <div>
-                    <label>Facility</label>
-                    <select name="facility" class="form-control" onchange="this.form.submit()">
+                    <label class="form-label"><i class="fas fa-building"></i> Select Facility</label>
+                    <select name="facility" class="form-control" onchange="this.form.submit()" 
+                            style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
                         <option value="Community Hall" {{ 'selected' if selected_facility == 'Community Hall' }}>Community Hall</option>
                         <option value="Tennis Court" {{ 'selected' if selected_facility == 'Tennis Court' }}>Tennis Court</option>
-                        <option value="Gym" {{ 'selected' if selected_facility == 'Gym' }}>Gym</option>
+                        <option value="Swimming Pool" {{ 'selected' if selected_facility == 'Swimming Pool' }}>Swimming Pool</option>
+                         <option value="Gym" {{ 'selected' if selected_facility == 'Gym' }}>Gym</option>
                     </select>
                 </div>
                 <div>
-                    <label>Date</label>
-                    <input type="date" name="date" class="form-control" value="{{ selected_date }}" onchange="this.form.submit()">
+                    <label class="form-label"><i class="fas fa-calendar-day"></i> Select Date</label>
+                    <input type="date" name="date" class="form-control" value="{{ selected_date }}" onchange="this.form.submit()"
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
                 </div>
             </div>
         </form>
+    </div>
 
-        <form method="POST" style="margin-top: 30px;">
+    <div class="card" style="padding: 30px; border-radius: 15px; background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <form method="POST">
             <input type="hidden" name="facility" value="{{ selected_facility }}">
             <input type="hidden" name="date" value="{{ selected_date }}">
-            <h3>Available Slots for {{ selected_date }}</h3>
-            <div class="slot-container">
+            
+            <h3 style="color: var(--secondary); border-bottom: 2px solid #f4f4f4; padding-bottom: 15px;">
+                <i class="fas fa-clock"></i> Available Slots for {{ selected_date }}
+            </h3>
+
+            <div class="slot-grid">
                 {% for s in ['9-11', '12-2', '3-6', '7-9'] %}
                     {% set booked = s in booked_list %}
-                    <label class="slot-box {{ 'booked' if booked }}">
+                    <div class="slot-card {{ 'booked' if booked }}">
                         <input type="radio" name="slot" value="{{ s }}" {{ 'disabled' if booked }} required>
-                        <span>{{ s }}</span>
-                        <small>{{ 'Booked' if booked else 'Available' }}</small>
-                    </label>
+                        <div class="slot-content">
+                            <span class="slot-time">{{ s }}</span>
+                            <span class="slot-status {{ 'status-booked' if booked else 'status-available' }}">
+                                {{ '● Booked' if booked else '● Available' }}
+                            </span>
+                        </div>
+                    </div>
                 {% endfor %}
             </div>
-            <button type="submit" class="btn">Confirm Booking</button>
+
+            <button type="submit" class="btn-confirm">
+                <i class="fas fa-check-circle"></i> Confirm {{ selected_facility }} Booking
+            </button>
         </form>
     </div>
+</div>
 {% endblock %}

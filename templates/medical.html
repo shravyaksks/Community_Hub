@@ -1,28 +1,177 @@
 {% extends "base.html" %}
+
 {% block content %}
-    <h1>Medical Camps</h1>
+<style>
+    :root {
+        --primary: #2e7d32;
+        --secondary: #1b5e20;
+        --accent: #ffc107;
+        --medical-blue: #0288d1;
+        --bg-soft: #f0f4f8;
+    }
+
+    .medical-container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 40px 20px; /* Reduced top space */
+    }
+
+    /* Hero Banner */
+    .med-hero {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                    url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        background-size: cover;
+        background-position: center;
+        border-radius: 20px;
+        padding: 60px 40px;
+        color: white;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Registration Card */
+    .med-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        display: flex;
+        flex-wrap: wrap;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+    
+    .med-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+ .med-image {
+        flex: 1;
+        min-width: 300px;
+        /* Updated with a clean, professional medical checkup image */
+        background: linear-gradient(rgba(0,0,0,0.05), rgba(0,0,0,0.05)), 
+                    url('https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=1000&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        min-height: 400px; /* Increased height for better visual balance */
+        transition: transform 0.5s ease;
+    }
+
+    .med-content {
+        flex: 1.2;
+        padding: 40px;
+        min-width: 300px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #444;
+    }
+
+    .input-custom {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .input-custom:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        outline: none;
+    }
+
+    .btn-register {
+        width: 100%;
+        padding: 15px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-register:hover {
+        background: var(--secondary);
+        letter-spacing: 0.5px;
+    }
+
+    .info-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #e1f5fe;
+        color: var(--medical-blue);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="medical-container" style="padding-top: 20px; padding-bottom: 50px;">    
+    <div class="med-hero" data-aos="zoom-in">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Community Wellness Center</h1>
+        <p style="font-size: 1.1rem; opacity: 0.9;">Professional healthcare services brought directly to your neighborhood.</p>
+    </div>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
-          <div class="alert-{{ category }}">{{ message }}</div>
+          <div style="padding: 15px; background: #e8f5e9; color: var(--secondary); border-radius: 10px; margin-bottom: 25px; border-left: 5px solid var(--primary);">
+            <i class="fas fa-check-circle"></i> {{ message }}
+          </div>
         {% endfor %}
       {% endif %}
     {% endwith %}
 
-    <div class="card">
-        <h3>General Health Checkup</h3>
-        <p>Location: Clubhouse | Time: 9 AM</p>
-        <form method="POST">
-    <input type="hidden" name="camp_name" value="General Health Checkup">
+    <div class="med-card" data-aos="fade-up">
+        <div class="med-image"></div>
+        
+        <div class="med-content">
+            <span class="info-tag"><i class="fas fa-hospital-user"></i> Upcoming Event</span>
+            <h2 style="color: var(--secondary); margin-bottom: 5px;">General Health Checkup</h2>
+            <p style="color: #777; margin-bottom: 25px;">
+                <i class="fas fa-map-marker-alt"></i> Clubhouse Hall | <i class="fas fa-clock"></i> 9:00 AM Onwards
+            </p>
 
-    <label>Patient's Full Name</label>
-    <input type="text" name="patient_name" class="form-control" required>
+            <form method="POST">
+                <input type="hidden" name="camp_name" value="General Health Checkup">
 
-    <label>Age</label>
-    <input type="number" name="age" class="form-control" min="1" required>
+                <div class="form-group">
+                    <label class="form-label">Patient's Full Name</label>
+                    <input type="text" name="patient_name" class="input-custom" placeholder="Enter name" required>
+                </div>
 
-    <button type="submit" class="btn">Register</button>
-</form>
+                <div class="form-group">
+                    <label class="form-label">Age</label>
+                    <input type="number" name="age" class="input-custom" min="1" placeholder="Years" required>
+                </div>
 
+                <button type="submit" class="btn-register">
+                    <i class="fas fa-id-card"></i> Complete Registration
+                </button>
+            </form>
+            
+            <p style="margin-top: 20px; font-size: 0.85rem; color: #999; text-align: center;">
+                * Please bring your community ID card for verification at the camp.
+            </p>
+        </div>
     </div>
+</div>
+
+<script src="https://kit.fontawesome.com/your-font-awesome-kit.js" crossorigin="anonymous"></script>
 {% endblock %}

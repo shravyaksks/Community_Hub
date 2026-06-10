@@ -1,44 +1,183 @@
 {% extends "base.html" %}
+
 {% block content %}
-    <h1>Community Newsfeed</h1>
-    <button class="btn" onclick="document.getElementById('postModal').style.display='block'">+ New Post</button>
+<style>
+    :root {
+        --primary: #2e7d32;
+        --secondary: #1b5e20;
+        --accent: #ffc107;
+        --danger: #d32f2f;
+    }
+
+    /* Tightened Container Spacing */
+    .newsfeed-container {
+        max-width: 800px;
+        margin: auto;
+        padding: 40px 20px; /* Reduced from 120px to 40px to remove upper space */
+    }
+
+    /* Floating Action Button for New Post */
+    .fab-post {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--primary);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 10px 25px rgba(46, 125, 50, 0.4);
+        cursor: pointer;
+        z-index: 999;
+        transition: 0.3s;
+        border: none;
+    }
+    .fab-post:hover {
+        transform: scale(1.1) rotate(90deg);
+        background: var(--secondary);
+    }
+
+    /* Feed Card Styling */
+    .feed-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: 0.4s;
+        border-left: 5px solid transparent;
+        position: relative;
+    }
+    .feed-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        border-left: 5px solid var(--primary);
+    }
+
+    .feed-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .author-badge {
+        background: #e8f5e9;
+        color: var(--secondary);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    /* Modal Styling */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        backdrop-filter: blur(5px);
+    }
+    .modal-content {
+        background-color: white;
+        margin: 10% auto;
+        padding: 40px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+</style>
+
+<div class="newsfeed-container">
+    
+    <div style="margin-bottom: 40px; border-left: 5px solid var(--primary); padding-left: 20px;">
+        <h1 style="color: var(--secondary); margin: 0; font-weight: 800;">Community Newsfeed</h1>
+        <p style="color: #666;">Stay updated with the latest announcements from your neighbors.</p>
+    </div>
+
+    <button class="fab-post" onclick="document.getElementById('postModal').style.display='block'" title="Create New Post">
+        <i class="fas fa-plus"></i>
+    </button>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
-          <div class="alert-{{ category }}">{{ message }}</div>
+          <div style="padding: 15px; background: #e8f5e9; color: var(--secondary); border-radius: 10px; margin-bottom: 20px; border: 1px solid #c8e6c9;">
+              <i class="fas fa-check-circle"></i> {{ message }}
+          </div>
         {% endfor %}
       {% endif %}
     {% endwith %}
 
-    <!-- Modal for creating a new post -->
     <div id="postModal" class="modal">
         <div class="modal-content">
-            <h3>Create a Post</h3>
+            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-pen-nib"></i> Create a Post</h3>
             <form method="POST">
-                <input type="text" name="title" class="form-control" placeholder="Title" required>
-                <textarea name="content" class="form-control" placeholder="What's on your mind?" required></textarea>
-                <button type="submit" class="btn">Publish Now</button>
-                <button type="button" class="btn" style="background:#888" onclick="document.getElementById('postModal').style.display='none'">Cancel</button>
+                <input type="text" name="title" class="form-control" placeholder="Subject Title" required 
+                       style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                
+                <textarea name="content" class="form-control" placeholder="What's happening in our community?" required 
+                          style="width: 100%; padding: 12px; height: 150px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;"></textarea>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn-primary" style="flex: 2; padding: 12px; font-weight: 700;">Publish Post</button>
+                    <button type="button" class="btn-secondary" style="flex: 1; background:#eee; color:#333; border: none; border-radius: 8px;" 
+                            onclick="document.getElementById('postModal').style.display='none'">Cancel</button>
+                </div>
             </form>
         </div>
     </div>
 
-    <!-- Posts list -->
     <div style="margin-top:20px;">
         {% for post in posts %}
-        <div class="card" style="position: relative;">
-            {% if session['role'] == 'admin' %}
-            <a href="{{ url_for('delete_post', post_id=post.id) }}" 
-               style="position: absolute; top: 10px; right: 10px; color: red;"
-               onclick="return confirm('Are you sure you want to delete this post?')">
-                <i class="fas fa-trash"></i>
-            </a>
-            {% endif %}
-            <h3>{{ post.title }}</h3>
-            <p>{{ post.content }}</p>
-            <small>By {{ post.author }} on {{ post.date_posted.strftime('%d %b') }}</small>
+        <div class="feed-card">
+            <div class="feed-header">
+                <div>
+                    <span class="author-badge"><i class="fas fa-user-circle"></i> {{ post.author }}</span>
+                    <h2 style="margin: 10px 0 5px; color: #333; font-size: 1.4rem;">{{ post.title }}</h2>
+                </div>
+                
+                {% if session['role'] == 'admin' %}
+                <a href="{{ url_for('delete_post', post_id=post.id) }}" 
+                   style="color: var(--danger); font-size: 1.1rem; transition: 0.3s;"
+                   onclick="return confirm('Delete this post permanently?')">
+                    <i class="fas fa-trash-alt"></i>
+                </a>
+                {% endif %}
+            </div>
+
+            <p style="color: #555; line-height: 1.6; font-size: 1.05rem; margin-bottom: 15px;">{{ post.content }}</p>
+            
+            <div style="border-top: 1px solid #eee; padding-top: 10px; color: #999; font-size: 0.85rem; display: flex; align-items: center; gap: 5px;">
+                <i class="far fa-calendar-alt"></i> Posted on {{ post.date_posted.strftime('%d %b %Y') }}
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 50px; color: #aaa;">
+            <i class="fas fa-newspaper fa-3x" style="margin-bottom: 20px; opacity: 0.3;"></i>
+            <p>No announcements yet. Check back soon!</p>
         </div>
         {% endfor %}
     </div>
+</div>
+
+<script>
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+        var modal = document.getElementById('postModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
 {% endblock %}

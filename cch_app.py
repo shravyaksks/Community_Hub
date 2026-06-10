@@ -131,7 +131,7 @@ def request_access():
     msg_body = request.form.get('message')
 
     try:
-        msg = Message("NEW ACCESS REQUEST: Tenant Hub",
+        msg = Message("NEW ACCESS REQUEST: Tenant ",
                       recipients=["ksks2005shravya@gmail.com"])
         msg.body = f"""
         New Access Request Received:

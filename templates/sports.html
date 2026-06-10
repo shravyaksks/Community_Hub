@@ -1,27 +1,192 @@
 {% extends "base.html" %}
+
 {% block content %}
-    <h1>Sports Events</h1>
+<style>
+    :root {
+        --primary: #2e7d32;
+        --secondary: #1b5e20;
+        --accent: #ffc107; /* Sporting Gold */
+        --bg-soft: #f4f7f6;
+    }
+
+    /* Fixed top spacing to remove unnecessary gap */
+    .sports-container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px 20px 60px; /* Tightened top padding */
+    }
+
+    /* Action Hero Banner */
+  /* Updated Sports Hero Banner (Multi-Sport) */
+  /* Updated Sports Hero - Cricket Practice on Grass */
+    .sports-hero {
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                    url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=1500&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        border-radius: 20px;
+        padding: 60px 30px;
+        color: white;
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    /* Registration Card - Split Layout (Matches Medical Page) */
+    .event-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        display: flex;
+        flex-wrap: wrap;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+    
+    .event-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    }
+
+    .event-image {
+        flex: 1;
+        min-width: 300px;
+
+        background: url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=1500&auto=format&fit=crop');
+         background-size: cover;
+        background-position: center;
+        min-height: 300px;
+    }
+
+    .event-content {
+        flex: 1.2;
+        padding: 40px;
+        min-width: 300px;
+    }
+
+    .info-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #fff8e1;
+        color: #f57c00;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        border: 1px solid #ffe082;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #444;
+    }
+
+    .input-sports {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #eee;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .input-sports:focus {
+        border-color: var(--primary);
+        background: #f1f8e9;
+        outline: none;
+    }
+
+    .btn-sports {
+        width: 100%;
+        padding: 15px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-sports:hover {
+        background: var(--secondary);
+        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        transform: scale(1.02);
+    }
+
+    /* Alert Styling */
+    .alert-success {
+        padding: 15px;
+        background: #e8f5e9;
+        color: var(--secondary);
+        border-radius: 10px;
+        margin-bottom: 25px;
+        border-left: 5px solid var(--primary);
+    }
+</style>
+
+<div class="sports-container">
+    
+    <div class="sports-hero" data-aos="zoom-in">
+        <h1 style="font-size: 2.6rem; margin-bottom: 5px; font-weight: 800;">Sports & Athletics</h1>
+        <p style="font-size: 1.1rem; opacity: 0.95;">Building a healthier, active community through teamwork.</p>
+    </div>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
-          <div class="alert-{{ category }}">{{ message }}</div>
+          <div class="alert-{{ category }}">
+            <i class="fas fa-trophy"></i> {{ message }}
+          </div>
         {% endfor %}
       {% endif %}
     {% endwith %}
 
-    <div class="card">
-        <h3>Register Child for Sunday Cricket</h3>
-        <form method="POST">
-    <input type="hidden" name="sport_name" value="Sunday Cricket">
+    <div class="event-card" data-aos="fade-up">
+        <div class="event-image"></div>
+        
+        <div class="event-content">
+            <span class="info-badge"><i class="fas fa-star"></i> Weekend Special</span>
+            <h2 style="color: var(--secondary); margin-bottom: 8px;">Sunday Cricket League</h2>
+            <p style="color: #666; margin-bottom: 25px; line-height: 1.5;">
+                Join our weekly community cricket match. Open to all skill levels. <br>
+                <i class="fas fa-map-marker-alt"></i> Main Ground | <i class="fas fa-clock"></i> 7:30 AM
+            </p>
 
-    <label>Child's Full Name</label>
-    <input type="text" name="child_name" class="form-control" required>
+            <form method="POST">
+                <input type="hidden" name="sport_name" value="Sunday Cricket">
 
-    <label>Age (5-18)</label>
-    <input type="number" name="age" class="form-control" min="5" max="18" required>
+                <div class="form-group">
+                    <label class="form-label">Child's Full Name</label>
+                    <input type="text" name="child_name" class="input-sports" placeholder="Enter name" required>
+                </div>
 
-    <button type="submit" class="btn">Register</button>
-</form>
+                <div class="form-group">
+                    <label class="form-label">Age (Eligibility: 5-18 Years)</label>
+                    <input type="number" name="age" class="input-sports" min="5" max="18" placeholder="Enter age" required>
+                </div>
 
+                <button type="submit" class="btn-sports">
+                    <i class="fas fa-baseball-ball"></i> Confirm Registration
+                </button>
+            </form>
+            
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #aaa; text-align: center;">
+                * Safety gear and kits are mandatory for all participants.
+            </p>
+        </div>
     </div>
+</div>
+
+<script src="https://kit.fontawesome.com/your-font-awesome-kit.js" crossorigin="anonymous"></script>
 {% endblock %}

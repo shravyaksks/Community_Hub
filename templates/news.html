@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #2e7d32;
+        --secondary: #1b5e20;
+        --bg-soft: #f0f4f8;
+    }
+
+    .newsfeed-wrapper {
+        max-width: 1200px;
+        margin: auto;
+        padding: 30px 20px;
+        display: grid;
+        grid-template-columns: 1fr; /* Default single column */
+        gap: 30px;
+        transition: all 0.5s ease-in-out;
+    }
+
+    /* Active state when Create Post is open */
+    .newsfeed-wrapper.split-mode {
+        grid-template-columns: 1.5fr 1fr; /* 60% Posts, 40% Form */
+    }
+
+    /* Left Side: Posts List */
+    .posts-section {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .post-card {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        border-left: 5px solid var(--primary);
+    }
+
+    /* Right Side: Create Post (Hidden by default or toggled) */
+    .create-post-sidebar {
+        position: sticky;
+        top: 20px;
+        height: fit-content;
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        display: none; /* Initially hidden */
+        animation: slideIn 0.4s ease-out;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Button Styling */
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .btn-toggle-create {
+        padding: 12px 25px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-toggle-create:hover {
+        background: var(--secondary);
+        transform: translateY(-2px);
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-family: inherit;
+    }
+
+    .btn-submit-post {
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .newsfeed-wrapper.split-mode {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="newsfeed-wrapper" id="mainWrapper">
+    
+    <div class="posts-section">
+        <div class="top-bar">
+            <h2 style="color: var(--secondary);"><i class="fas fa-newspaper"></i> Community Feed</h2>
+            <button class="btn-toggle-create" onclick="toggleCreatePost()">
+                <i class="fas fa-plus-circle"></i> Create Post
+            </button>
+        </div>
+
+        <div class="post-card" data-aos="fade-up">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <div style="width: 40px; height: 40px; background: #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user text-muted"></i>
+                </div>
+                <div>
+                    <strong style="display: block;">Admin User</strong>
+                    <small style="color: #888;">2 hours ago • Announcement</small>
+                </div>
+            </div>
+            <p style="color: #444; line-height: 1.6;">The Sunday Cricket League registrations are now open! Check the Sports section for details.</p>
+        </div>
+
+        <div class="post-card" data-aos="fade-up" data-aos-delay="100">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <div style="width: 40px; height: 40px; background: #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user text-muted"></i>
+                </div>
+                <div>
+                    <strong style="display: block;">Resident Committee</strong>
+                    <small style="color: #888;">5 hours ago • General</small>
+                </div>
+            </div>
+            <p style="color: #444; line-height: 1.6;">Please note that the elevator in Block B will be under maintenance from 2:00 PM to 4:00 PM today.</p>
+        </div>
+    </div>
+
+    <div class="create-post-sidebar" id="createPostSidebar">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="margin: 0; color: var(--secondary);">New Post</h3>
+            <button onclick="toggleCreatePost()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #999;">&times;</button>
+        </div>
+        
+        <form method="POST">
+            <label style="font-weight: 600; display: block; margin-bottom: 5px;">Title</label>
+            <input type="text" name="title" class="form-control-custom" placeholder="What's it about?" required>
+
+            <label style="font-weight: 600; display: block; margin-bottom: 5px;">Content</label>
+            <textarea name="content" class="form-control-custom" rows="5" placeholder="Share something with the community..." required></textarea>
+            
+            <button type="submit" class="btn-submit-post">
+                Post to Feed
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function toggleCreatePost() {
+        const wrapper = document.getElementById('mainWrapper');
+        const sidebar = document.getElementById('createPostSidebar');
+        
+        if (sidebar.style.display === 'block') {
+            sidebar.style.display = 'none';
+            wrapper.classList.remove('split-mode');
+        } else {
+            sidebar.style.display = 'block';
+            wrapper.classList.add('split-mode');
+            // Scroll to top when opening
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+</script>
+
+{% endblock %}

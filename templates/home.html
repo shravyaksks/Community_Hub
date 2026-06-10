@@ -83,23 +83,6 @@
         .feature-card h3 { margin-bottom: 15px; }
         .feature-card p { color: #666; font-size: 0.95rem; }
 
-
-
-
-
-        /* --- News & Updates Section ---
-        .news-container { max-width: 1000px; margin: auto; text-align: left; }
-        .news-item { 
-            display: flex; 
-            background: white; 
-            margin-bottom: 20px; 
-            border-radius: 10px; 
-            overflow: hidden; 
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-        .news-date { background: var(--primary); color: white; padding: 20px; text-align: center; min-width: 100px; }
-        .news-content { padding: 20px; }  */
-
         /* --- Short About Us Styling --- */
 .about-container { max-width: 1100px; margin: auto; padding: 20px; }
 
@@ -112,7 +95,7 @@
 }
 
 /* Image styling with a professional border-radius */
-.about-image { flex: 1; min-width: 300px; }
+.about-image { flex: 1; min-width: 460px; }
 .about-image img { 
     width: 100%; 
     border-radius: 20px; 
@@ -134,6 +117,26 @@
     color: var(--secondary); 
 }
 .about-features i { color: var(--accent); }
+
+/* --- New Primary Button Style --- */
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--primary);
+    color: white !important; /* Forces text to stay white */
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px; /* Matches your login and hero buttons */
+    transition: 0.3s ease;
+    border: 2px solid var(--primary);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--primary) !important;
+    transform: translateY(-3px); /* Subtle lift effect */
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+}
 
 /* Mobile optimization: Stack image on top of text */
 @media (max-width: 768px) {
@@ -240,7 +243,7 @@
     <div class="about-container" data-aos="fade-up">
         <div class="about-content-wrapper">
             <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Our Community">
+                <img src="https://static.vecteezy.com/system/resources/previews/027/101/673/large_2x/a-contemporary-residential-apartment-building-with-a-luxurious-exterior-and-outdoor-space-this-free-photo.jpg" alt="Our Community">
             </div>
             
             <div class="about-text">
@@ -251,8 +254,7 @@
                     <li><i class="fas fa-check-circle"></i> Quick Facility Bookings</li>
                     <li><i class="fas fa-check-circle"></i> Safe & Secure Environment</li>
                 </ul>
-                <a href="{{ url_for('about_page') }}" class="btn-primary" style="margin-top: 20px;">Read Full Story</a>
-            </div>
+                    <a href="{{ url_for('about_page') }}" class="btn-primary" style="margin-top: 20px;" data-aos="fade-up">Read Full Story</a>            </div>
         </div>
     </div>
 </section>

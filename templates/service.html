@@ -4,27 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Services | MyCommunity Hub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
-        :root { --primary: #2e7d32; --light: #f0f4f3; }
+        :root { 
+            --primary: #2e7d32; 
+            --secondary: #1b5e20;
+            --light: #f0f4f3; 
+            --white: #ffffff;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body { background: var(--light); color: #333; text-align: center; }
 
-        .service-header { padding: 100px 20px 50px; background: white; }
-        .service-header h1 { font-size: 2.5rem; color: var(--primary); }
+        /* --- Hero Header (Similar to About Page) --- */
+       
 
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1500&q=80'); /* UPDATE THIS LINE */
+            height: 40vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .page-header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+
+        /* --- Grid Spacing --- */
         .services-grid { 
             display: grid; 
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-            gap: 30px; padding: 50px 10%; 
+            gap: 30px; 
+            padding: 40px 10%; 
         }
 
         .service-card {
-            background: white; padding: 40px; border-radius: 20px;
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: all 0.3s ease; border-bottom: 4px solid transparent;
+            transition: all 0.3s ease; 
+            border-bottom: 4px solid transparent;
+            text-align: center;
         }
 
         .service-card:hover {
@@ -34,25 +62,49 @@
         }
 
         .service-card i { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
-        .service-card h3 { margin-bottom: 15px; }
-        .service-card p { color: #666; font-size: 0.95rem; }
+        .service-card h3 { margin-bottom: 15px; color: var(--secondary); }
+        .service-card p { color: #666; font-size: 0.95rem; line-height: 1.6; }
 
-        
-        .back-nav { position: absolute; top: 20px; left: 20px; }
-        .back-nav a { color: green; text-decoration: none; font-weight: 600; background: rgba(0,0,0,0.3); padding: 8px 15px; border-radius: 20px; }
+        /* --- Navigation --- */
+        .back-nav { position: fixed; top: 20px; left: 20px; z-index: 1000; }
+        .back-nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 600; 
+            background: rgba(46, 125, 50, 0.8); 
+            padding: 10px 20px; 
+            border-radius: 30px; 
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+        .back-nav a:hover { background: var(--secondary); }
 
-        .cta-section { padding: 60px; background: var(--primary); color: white; margin-top: 50px; }
-        .btn-white { padding: 12px 30px; background: white; color: var(--primary); text-decoration: none; border-radius: 30px; font-weight: 600; display: inline-block; margin-top: 20px; }
+        /* --- CTA Section --- */
+        .cta-section { padding: 80px 20px; background: var(--primary); color: white; margin-top: 50px; }
+        .btn-white { 
+            padding: 15px 35px; 
+            background: white; 
+            color: var(--primary); 
+            text-decoration: none; 
+            border-radius: 35px; 
+            font-weight: 700; 
+            display: inline-block; 
+            margin-top: 25px; 
+            transition: 0.3s;
+        }
+        .btn-white:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
     </style>
 </head>
 <body>
 
-        <div class="back-nav"><a href="/home"><i class="fas fa-arrow-left"></i> Home</a></div>
+    <div class="back-nav"><a href="/home"><i class="fas fa-arrow-left"></i> Home</a></div>
 
-    <section class="service-header" data-aos="fade-down">
-        <h1>Premium Community Services</h1>
-        <p>Everything you need for a comfortable and managed life, right at your fingertips.</p>
-    </section>
+    <header class="page-header" data-aos="fade-down">
+        <div>
+            <h1>Premium Services</h1>
+            <p style="opacity: 0.9; max-width: 600px; margin: auto;">Everything you need for a comfortable and managed life, right at your fingertips.</p>
+        </div>
+    </header>
 
     <div class="services-grid">
         <div class="service-card" data-aos="zoom-in">
@@ -82,7 +134,7 @@
         <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
             <i class="fas fa-broadcast-tower"></i>
             <h3>Digital Newsfeed</h3>
-            <p>Receive real-time announcements from the owner regarding maintenance, bills, and neighborhood updates.</p>
+            <p>Receive real-time announcements regarding maintenance, society bills, and neighborhood updates.</p>
         </div>
 
         <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
@@ -98,6 +150,6 @@
     </section>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init({ duration: 1000 });</script>
+    <script>AOS.init({ duration: 1000, once: true });</script>
 </body>
 </html>
